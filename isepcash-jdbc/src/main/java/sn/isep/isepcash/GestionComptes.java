@@ -115,4 +115,12 @@ public class GestionComptes {
         return executer("UPDATE compte SET solde = solde + " + bonus
                 + " WHERE type = '" + type + "'");
     }
+
+    public int supprimer(String numero) throws SQLException {
+        return executer("DELETE FROM compte WHERE numero = '" + numero + "'");
+    }
+
+    public int supprimerSoldesNuls() throws SQLException {
+        return executer("DELETE FROM compte WHERE solde = 0");
+    }
 }

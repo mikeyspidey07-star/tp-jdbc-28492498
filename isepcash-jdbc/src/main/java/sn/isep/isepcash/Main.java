@@ -46,5 +46,11 @@ public class Main {
                 + g.changerTitulaire("701234500", "Fatou Sarr Diallo") + " ligne(s)");
         System.out.println("Bonus PRM : " + g.bonusParType("PRM", 1000) + " ligne(s)");
         g.lister().forEach(System.out::println);
+
+        System.out.println("Suppression 751112222 : " + g.supprimer("751112222") + " ligne(s)");
+        System.out.println("Suppression 751112222 : " + g.supprimer("751112222") + " ligne(s)");
+        g.deposer("701234500", -15000);
+        System.out.println("Soldes nuls supprimes : " + g.supprimerSoldesNuls());
+        g.lister().forEach(System.out::println);
     }
 }
