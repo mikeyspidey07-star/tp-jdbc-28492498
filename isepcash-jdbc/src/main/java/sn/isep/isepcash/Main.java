@@ -12,6 +12,11 @@ public class Main {
             DatabaseMetaData meta = cx.getMetaData();
             System.out.println("Connecte a " + meta.getDatabaseProductName() + " "
                     + meta.getDatabaseProductVersion());
+                    
+        GestionComptes g = new GestionComptes(bd);
+
+        g.creerTable();
+        g.colonnes().forEach(System.out::println);
         }
     }
 }
