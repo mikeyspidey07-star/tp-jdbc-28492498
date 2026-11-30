@@ -5,7 +5,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GestionComptes {
     private final ConnexionBD bd;
@@ -43,6 +45,9 @@ public class GestionComptes {
     }
 
     public boolean ajouter(Compte c) throws SQLException {
+        if (trouver(c.getNumero()) != null) {
+            return false;
+        }
         String sql = "INSERT INTO compte (numero, titulaire, type, solde) VALUES ('"
                 + c.getNumero() + "', '" + c.getTitulaire() + "', '" + c.getType()
                 + "', " + c.getSolde() + ")";
@@ -79,5 +84,35 @@ public class GestionComptes {
     public List<Compte> soldeAuMoins(long seuil) throws SQLException {
         return selectionner("SELECT * FROM compte WHERE solde >= " + seuil
                 + " ORDER BY numero");
+    }
+
+    public Map<String, long[]> statistiquesParType() throws SQLException {
+        Map<String, long[]> res = new LinkedHashMap<>();
+        String sql = "SELECT type, COUNT(*) AS nombre, SUM(solde) AS total "
+                + "FROM compte GROUP BY type ORDER BY type";
+        try (Connection cx = bd.ouvrir();
+             Statement st = cx.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+            while (rs.next()) {
+                res.put(rs.getString("type"),
+                        new long[] { rs.getLong("nombre"), rs.getLong("total") });
+            }
+        }
+        return res;
+    }
+
+    public int deposer(String numero, long montant) throws SQLException {
+        return executer("UPDATE compte SET solde = solde + " + montant
+                + " WHERE numero = '" + numero + "'");
+    }
+
+    public int changerTitulaire(String numero, String titulaire) throws SQLException {
+        return executer("UPDATE compte SET titulaire = '" + titulaire
+                + "' WHERE numero = '" + numero + "'");
+    }
+
+    public int bonusParType(String type, long bonus) throws SQLException {
+        return executer("UPDATE compte SET solde = solde + " + bonus
+                + " WHERE type = '" + type + "'");
     }
 }

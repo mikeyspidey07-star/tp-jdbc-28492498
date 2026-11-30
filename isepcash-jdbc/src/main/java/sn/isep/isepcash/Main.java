@@ -2,6 +2,7 @@ package sn.isep.isepcash;
 
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
+import java.util.Map;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -24,6 +25,7 @@ public class Main {
         System.out.println(g.ajouter(new Compte("701234500", "Fatou Sarr", "MAR", 15000)));
         System.out.println(g.ajouter(new Compte("761010101", "Ibrahima Ndiaye", "STD", 0)));
         System.out.println(g.ajouter(new Compte("751112222", "Khady Ba", "PRM", 0)));
+        System.out.println(g.ajouter(new Compte("771234567", "Doublon", "STD", 0)));
 
         g.lister().forEach(System.out::println);
         System.out.println("Recherche 781112233 : " + g.trouver("781112233"));
@@ -32,5 +34,17 @@ public class Main {
         g.listerParType("STD").forEach(System.out::println);
         System.out.println("Solde >= 100000 :");
         g.soldeAuMoins(100000).forEach(System.out::println);
+
+        for (Map.Entry<String, long[]> e : g.statistiquesParType().entrySet()) {
+            System.out.println(e.getKey() + " : " + e.getValue()[0] + " compte(s), "
+                    + e.getValue()[1] + " FCFA");
+        }
+
+        System.out.println("Depot sur 761010101 : " + g.deposer("761010101", 50000) + " ligne(s)");
+        System.out.println("Depot sur 700000000 : " + g.deposer("700000000", 50000) + " ligne(s)");
+        System.out.println("Nouveau titulaire : "
+                + g.changerTitulaire("701234500", "Fatou Sarr Diallo") + " ligne(s)");
+        System.out.println("Bonus PRM : " + g.bonusParType("PRM", 1000) + " ligne(s)");
+        g.lister().forEach(System.out::println);
     }
 }
