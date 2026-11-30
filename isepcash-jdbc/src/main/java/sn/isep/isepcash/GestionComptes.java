@@ -48,4 +48,36 @@ public class GestionComptes {
                 + "', " + c.getSolde() + ")";
         return executer(sql) == 1;
     }
+
+    private List<Compte> selectionner(String sql) throws SQLException {
+        List<Compte> res = new ArrayList<>();
+        try (Connection cx = bd.ouvrir();
+             Statement st = cx.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+            while (rs.next()) {
+                res.add(new Compte(rs.getString("numero"), rs.getString("titulaire"),
+                                   rs.getString("type"), rs.getLong("solde")));
+            }
+        }
+        return res;
+    }
+
+    public List<Compte> lister() throws SQLException {
+        return selectionner("SELECT * FROM compte ORDER BY numero");
+    }
+
+    public Compte trouver(String numero) throws SQLException {
+        List<Compte> r = selectionner("SELECT * FROM compte WHERE numero = '" + numero + "'");
+        return r.isEmpty() ? null : r.get(0);
+    }
+
+    public List<Compte> listerParType(String type) throws SQLException {
+        return selectionner("SELECT * FROM compte WHERE type = '" + type
+                + "' ORDER BY solde DESC");
+    }
+
+    public List<Compte> soldeAuMoins(long seuil) throws SQLException {
+        return selectionner("SELECT * FROM compte WHERE solde >= " + seuil
+                + " ORDER BY numero");
+    }
 }
