@@ -52,5 +52,20 @@ public class Main {
         g.deposer("701234500", -15000);
         System.out.println("Soldes nuls supprimes : " + g.supprimerSoldesNuls());
         g.lister().forEach(System.out::println);
+
+        g.ajouterColonne("email VARCHAR(100)");
+        g.ajouterColonne("ville VARCHAR(40) NOT NULL DEFAULT 'Dakar'");
+        g.modifierColonne("titulaire VARCHAR(120) NOT NULL");
+        g.renommerColonne("email", "courriel");
+        g.colonnes().forEach(System.out::println);
+
+        g.mettreAJour("UPDATE compte SET courriel = 'awa.diop@isep.sn', ville = 'Thies' "
+                + "WHERE numero = '771234567'");
+        g.contacts().forEach(System.out::println);
+
+        g.supprimerColonne("courriel");
+        System.out.println("Apres DROP COLUMN :");
+        g.colonnes().forEach(System.out::println);
+        g.lister().forEach(System.out::println);
     }
 }
